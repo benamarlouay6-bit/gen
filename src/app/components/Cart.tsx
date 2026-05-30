@@ -1,7 +1,6 @@
-import { X, Plus, Minus, ShoppingBag, Sparkles } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
-import { toast } from 'sonner';
+import { X, Plus, Minus, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { motion, AnimatePresence } from 'motion/react';
 import { Button } from './ui/button';
 
 export function Cart() {
@@ -15,63 +14,51 @@ export function Cart() {
     cartCount,
   } = useCart();
 
-  const serviceFee = cartItems.length > 0 ? 4 : 0;
-  const taxes = cartTotal * 0.08875;
-  const grandTotal = cartTotal + serviceFee + taxes;
-
-  const handleCheckout = () => {
-    toast.success('Checkout started', {
-      description: 'Your Gen order summary is ready for pickup or delivery.',
-    });
-  };
-
   return (
     <AnimatePresence>
       {isCartOpen && (
         <>
+          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsCartOpen(false)}
-            className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
           />
 
+          {/* Cart Panel */}
           <motion.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
-            transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-            className="fixed right-0 top-0 bottom-0 z-50 flex w-full max-w-md flex-col border-l border-white/10 bg-[#120f0d] shadow-[0_20px_80px_rgba(0,0,0,0.45)]"
+            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+            className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-card border-l border-border z-50 flex flex-col"
           >
-            <div className="border-b border-white/10 p-6">
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] uppercase tracking-[0.28em] text-stone-300">
-                    <Sparkles className="h-3.5 w-3.5 text-primary" />
-                    Order summary
-                  </div>
-                  <h2 className="text-2xl text-white">Your table-side cart</h2>
-                  <p className="mt-1 text-sm text-stone-400">
-                    {cartCount} {cartCount === 1 ? 'item' : 'items'} ready for checkout
-                  </p>
-                </div>
-                <button
-                  onClick={() => setIsCartOpen(false)}
-                  className="rounded-full border border-white/10 p-2 text-stone-300 transition-colors hover:bg-white/5 hover:text-white"
-                >
-                  <X className="h-5 w-5" />
-                </button>
+            {/* Header */}
+            <div className="flex items-center justify-between p-6 border-b border-border">
+              <div>
+                <h2 className="text-xl tracking-wide">Your Order</h2>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {cartCount} {cartCount === 1 ? 'item' : 'items'}
+                </p>
               </div>
+              <button
+                onClick={() => setIsCartOpen(false)}
+                className="p-2 hover:bg-muted rounded-lg transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
             </div>
 
+            {/* Cart Items */}
             <div className="flex-1 overflow-y-auto p-6">
               {cartItems.length === 0 ? (
-                <div className="flex h-full flex-col items-center justify-center rounded-[2rem] border border-dashed border-white/10 bg-white/[0.03] p-8 text-center">
-                  <ShoppingBag className="mb-4 h-14 w-14 text-stone-500" />
-                  <p className="text-lg text-stone-200">Your cart is empty</p>
-                  <p className="mt-2 text-sm leading-6 text-stone-400">
-                    Add Gen favorites from the menu to build your dinner.
+                <div className="flex flex-col items-center justify-center h-full text-center">
+                  <ShoppingBag className="w-16 h-16 text-muted-foreground mb-4" />
+                  <p className="text-lg text-muted-foreground">Your cart is empty</p>
+                  <p className="text-sm text-muted-foreground mt-2">
+                    Add items from the menu to get started
                   </p>
                 </div>
               ) : (
@@ -81,51 +68,43 @@ export function Cart() {
                       <motion.div
                         key={item.id}
                         layout
-                        initial={{ opacity: 0, y: 14 }}
+                        initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, x: 60 }}
-                        className="flex gap-4 rounded-[1.5rem] border border-white/8 bg-white/[0.04] p-4"
+                        exit={{ opacity: 0, x: 100 }}
+                        className="flex gap-4 p-4 bg-muted/30 rounded-lg"
                       >
                         <img
                           src={item.image}
                           alt={item.name}
-                          style={{ objectPosition: item.imagePosition ?? 'center center' }}
-                          className="h-20 w-20 rounded-2xl object-cover"
+                          className="w-20 h-20 rounded-lg object-cover"
                         />
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-start justify-between gap-3">
-                            <div>
-                              <h3 className="text-sm text-white">{item.name}</h3>
-                              <p className="mt-1 text-xs uppercase tracking-[0.24em] text-stone-500">
-                                {item.category}
-                              </p>
-                            </div>
-                            <button
-                              onClick={() => removeFromCart(item.id)}
-                              className="rounded-full p-1.5 text-stone-400 transition-colors hover:bg-destructive/10 hover:text-destructive"
-                            >
-                              <X className="h-4 w-4" />
-                            </button>
-                          </div>
-                          <p className="mt-2 text-sm text-primary">${item.price.toFixed(0)}</p>
-                          <div className="mt-3 flex items-center gap-3">
+                        <div className="flex-1">
+                          <h3 className="text-sm">{item.name}</h3>
+                          <p className="text-sm text-primary mt-1">
+                            ${item.price.toFixed(2)}
+                          </p>
+                          <div className="flex items-center gap-3 mt-3">
                             <button
                               onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                              className="rounded-full border border-white/10 p-1.5 text-stone-300 transition-colors hover:bg-white/5"
+                              className="p-1 rounded-md bg-secondary hover:bg-secondary/80 transition-colors"
                             >
-                              <Minus className="h-3.5 w-3.5" />
+                              <Minus className="w-3 h-3" />
                             </button>
-                            <span className="w-5 text-center text-sm text-stone-200">
-                              {item.quantity}
-                            </span>
+                            <span className="text-sm w-6 text-center">{item.quantity}</span>
                             <button
                               onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                              className="rounded-full border border-white/10 p-1.5 text-stone-300 transition-colors hover:bg-white/5"
+                              className="p-1 rounded-md bg-secondary hover:bg-secondary/80 transition-colors"
                             >
-                              <Plus className="h-3.5 w-3.5" />
+                              <Plus className="w-3 h-3" />
                             </button>
                           </div>
                         </div>
+                        <button
+                          onClick={() => removeFromCart(item.id)}
+                          className="p-2 h-fit hover:bg-destructive/10 hover:text-destructive rounded-lg transition-colors"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
                       </motion.div>
                     ))}
                   </AnimatePresence>
@@ -133,37 +112,23 @@ export function Cart() {
               )}
             </div>
 
+            {/* Footer */}
             {cartItems.length > 0 && (
-              <div className="border-t border-white/10 bg-black/20 p-6">
-                <div className="mb-5 rounded-[1.5rem] border border-white/8 bg-white/[0.04] p-4 text-sm text-stone-300">
-                  <div className="flex justify-between">
-                    <span>Subtotal</span>
-                    <span>${cartTotal.toFixed(2)}</span>
-                  </div>
-                  <div className="mt-2 flex justify-between">
-                    <span>Service & packing</span>
-                    <span>${serviceFee.toFixed(2)}</span>
-                  </div>
-                  <div className="mt-2 flex justify-between">
-                    <span>Estimated tax</span>
-                    <span>${taxes.toFixed(2)}</span>
-                  </div>
-                  <div className="mt-4 flex justify-between border-t border-white/10 pt-4 text-base text-white">
-                    <span>Total</span>
-                    <span className="text-primary">${grandTotal.toFixed(2)}</span>
-                  </div>
+              <div className="border-t border-border p-6 space-y-4">
+                <div className="flex items-center justify-between text-lg">
+                  <span>Total</span>
+                  <span className="text-primary tracking-wide">
+                    ${cartTotal.toFixed(2)}
+                  </span>
                 </div>
-                <Button
-                  onClick={handleCheckout}
-                  className="h-12 w-full rounded-full bg-primary text-sm uppercase tracking-[0.28em] text-primary-foreground hover:bg-primary/90"
-                >
+                <Button className="w-full h-12 bg-primary text-primary-foreground hover:bg-primary/90 tracking-wide uppercase">
                   Checkout
                 </Button>
                 <button
                   onClick={() => setIsCartOpen(false)}
-                  className="mt-3 w-full text-sm text-stone-400 transition-colors hover:text-white"
+                  className="w-full text-sm text-muted-foreground hover:text-foreground transition-colors"
                 >
-                  Continue browsing
+                  Continue Shopping
                 </button>
               </div>
             )}

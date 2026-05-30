@@ -1,136 +1,106 @@
 import { motion } from 'motion/react';
-import { Link } from 'react-router';
-import { ArrowRight, Clock3, MapPin, ShoppingBag } from 'lucide-react';
 import { Button } from './ui/button';
-import { siteAssets, siteDetails } from '../data/siteContent';
+import { Link } from 'react-router';
+import { ChevronRight } from 'lucide-react';
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen overflow-hidden">
+    <section className="relative h-screen w-full overflow-hidden">
+      {/* Background Image */}
       <div className="absolute inset-0">
         <img
-          src={siteAssets.specialsGridImage}
-          alt="Signature dishes from Gen Japanese Restaurant"
-          className="h-full w-full object-cover object-[65%_12%]"
+          src="https://images.unsplash.com/photo-1621494268492-d01b98eba7e4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcmVtaXVtJTIwc3VzaGklMjBwbGF0dGVyJTIwZGFyayUyMGJhY2tncm91bmR8ZW58MXx8fHwxNzc0ODk4NDMwfDA&ixlib=rb-4.1.0&q=80&w=1080"
+          alt="Premium Sushi"
+          className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(10,8,7,0.92)_0%,rgba(10,8,7,0.72)_42%,rgba(10,8,7,0.78)_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(200,164,106,0.2),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(172,80,44,0.18),transparent_30%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-background" />
       </div>
 
-      <div className="relative mx-auto flex min-h-screen max-w-[1440px] items-center px-6 pb-16 pt-28 lg:px-8">
-        <div className="grid w-full gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-          <div className="max-w-3xl">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7 }}
-              className="mb-5 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-stone-200 backdrop-blur-sm"
-            >
-              <span className="text-primary">Comfort Japanese</span>
-              <span className="h-1 w-1 rounded-full bg-white/40" />
-              <span>Built from Gen&apos;s real menu and dining imagery</span>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-            >
-              <p className="mb-4 text-sm uppercase tracking-[0.45em] text-stone-400">
-                {siteDetails.tagline}
-              </p>
-              <h1 className="max-w-4xl text-6xl leading-[0.95] text-white md:text-7xl lg:text-8xl">
-                {siteDetails.shortName}
-                <span className="ml-4 text-primary">{siteDetails.mark}</span>
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-stone-300 md:text-xl">
-                Premium Japanese dining shaped by real dishes, a neighborhood storefront, and the
-                calm, warm mood of an established Brooklyn favorite.
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="mt-10 flex flex-col gap-4 sm:flex-row"
-            >
-              <Link to="/menu">
-                <Button className="h-[52px] rounded-full bg-primary px-7 text-sm uppercase tracking-[0.28em] text-primary-foreground hover:bg-primary/90">
-                  Start Order
-                  <ShoppingBag className="ml-2 h-4 w-4" />
-                </Button>
-              </Link>
-              <Link to="/contact">
-                <Button
-                  variant="outline"
-                  className="h-[52px] rounded-full border-white/20 bg-black/20 px-7 text-sm uppercase tracking-[0.28em] text-white hover:bg-white/10"
-                >
-                  Plan Your Visit
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </Link>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              className="mt-10 grid gap-4 text-sm text-stone-200 sm:grid-cols-2"
-            >
-              <div className="rounded-3xl border border-white/10 bg-black/30 p-4 backdrop-blur-sm">
-                <div className="mb-2 flex items-center gap-2 text-primary">
-                  <MapPin className="h-4 w-4" />
-                  <span className="uppercase tracking-[0.24em]">Address</span>
-                </div>
-                <p>{siteDetails.addressLine1}</p>
-                <p>{siteDetails.addressLine2}</p>
+      {/* Content */}
+      <div className="relative h-full flex items-center justify-center px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="mb-6"
+          >
+            <div className="inline-block">
+              <div className="text-6xl md:text-8xl tracking-wider mb-4">
+                <span className="text-foreground">GEN</span>
+                <span className="text-primary ml-4">源</span>
               </div>
-              <div className="rounded-3xl border border-white/10 bg-black/30 p-4 backdrop-blur-sm">
-                <div className="mb-2 flex items-center gap-2 text-primary">
-                  <Clock3 className="h-4 w-4" />
-                  <span className="uppercase tracking-[0.24em]">Tonight</span>
-                </div>
-                <p>{siteDetails.deliveryHours}</p>
-                <p>{siteDetails.dineInHours}</p>
-              </div>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
+
+          <motion.p
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="text-xl md:text-2xl text-muted-foreground tracking-widest uppercase mb-12"
+          >
+            Authentic Japanese Dining Experience
+          </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.25 }}
-            className="hidden lg:block"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <div className="ml-auto max-w-md space-y-5">
-              <div className="rounded-[2rem] border border-white/10 bg-[#15110f]/85 p-5 shadow-[0_30px_80px_rgba(0,0,0,0.45)] backdrop-blur-md">
-                <p className="text-xs uppercase tracking-[0.35em] text-stone-400">
-                  Signature Focus
-                </p>
-                <p className="mt-3 text-2xl text-white">
-                  Dragon Roll, sashimi, karaage, and matcha desserts.
-                </p>
-                <img
-                  src={siteAssets.smallPlatesGridImage}
-                  alt="Gen dessert and small plate details"
-                  className="mt-5 h-56 w-full rounded-[1.5rem] object-cover object-top"
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-5">
-                <div className="rounded-[1.75rem] border border-white/10 bg-black/35 p-4 backdrop-blur-sm">
-                  <p className="text-xs uppercase tracking-[0.3em] text-stone-400">Service</p>
-                  <p className="mt-3 text-lg text-white">Pickup, dine in, and evening delivery.</p>
-                </div>
-                <div className="rounded-[1.75rem] border border-white/10 bg-black/35 p-4 backdrop-blur-sm">
-                  <p className="text-xs uppercase tracking-[0.3em] text-stone-400">Mood</p>
-                  <p className="mt-3 text-lg text-white">Dark, warm, intimate, and neighborhood-led.</p>
-                </div>
-              </div>
+            <Link to="/menu">
+              <Button className="h-12 px-8 bg-primary text-primary-foreground hover:bg-primary/90 rounded-lg tracking-wider uppercase group">
+                <span>Order Now</span>
+                <ChevronRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
+            <Link to="/menu">
+              <Button
+                variant="outline"
+                className="h-12 px-8 border-primary/50 text-foreground hover:bg-primary/10 rounded-lg tracking-wider uppercase"
+              >
+                View Menu
+              </Button>
+            </Link>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 1 }}
+            className="mt-16 flex items-center justify-center gap-8 text-sm text-muted-foreground"
+          >
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-primary rounded-full" />
+              <span>Fresh Daily</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-primary rounded-full" />
+              <span>Traditional Methods</span>
+            </div>
+            <div className="hidden sm:flex items-center gap-2">
+              <div className="w-2 h-2 bg-primary rounded-full" />
+              <span>Premium Ingredients</span>
             </div>
           </motion.div>
         </div>
       </div>
+
+      {/* Scroll Indicator */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1.2 }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+      >
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+          className="w-6 h-10 border-2 border-primary/50 rounded-full flex items-start justify-center p-2"
+        >
+          <motion.div className="w-1 h-2 bg-primary rounded-full" />
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

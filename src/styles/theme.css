@@ -2,29 +2,29 @@
 
 :root {
   --font-size: 16px;
-  --background: #090706;
-  --foreground: #f7f2ea;
-  --card: #15110f;
-  --card-foreground: #f7f2ea;
-  --popover: #171210;
-  --popover-foreground: #f7f2ea;
-  --primary: #c8a46a;
-  --primary-foreground: #120d08;
-  --secondary: #211917;
-  --secondary-foreground: #f7f2ea;
-  --muted: #161210;
-  --muted-foreground: #ab9c8d;
-  --accent: #b8804d;
-  --accent-foreground: #120d08;
+  --background: #0a0a0a;
+  --foreground: #fafaf6;
+  --card: #141414;
+  --card-foreground: #fafaf6;
+  --popover: #1a1a1a;
+  --popover-foreground: #fafaf6;
+  --primary: #d4af37;
+  --primary-foreground: #0a0a0a;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #fafaf6;
+  --muted: #1f1f1f;
+  --muted-foreground: #999999;
+  --accent: #d4af37;
+  --accent-foreground: #0a0a0a;
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
   --border: rgba(255, 255, 255, 0.1);
   --input: transparent;
-  --input-background: #1a1513;
-  --switch-background: #2a201b;
+  --input-background: #1a1a1a;
+  --switch-background: #2a2a2a;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: #c8a46a;
+  --ring: #d4af37;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -127,6 +127,11 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  /**
+  * Default typography styles for HTML elements (h1-h4, p, label, button, input).
+  * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
+  */
 
   html {
     font-size: var(--font-size);
